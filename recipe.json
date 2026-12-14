@@ -1,0 +1,73 @@
+{
+  "id": "apick-vehicle-emission-lookup",
+  "bin": "vehicle-emission-lookup",
+  "title": "배출가스 인증 정보 조회",
+  "description": "배출가스 인증번호로 차명·제작사·연료·배기량·기준을 조회하고 인증 이력 건수를 확인합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "trim"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/vehicle_emission",
+      "params": {
+        "cert_no": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "차명",
+      "path": [
+        "info.vehicleName"
+      ]
+    },
+    {
+      "name": "제작사",
+      "path": [
+        "info.manufacturer"
+      ]
+    },
+    {
+      "name": "연료",
+      "path": [
+        "info.fuel"
+      ]
+    },
+    {
+      "name": "배기량(cc)",
+      "path": [
+        "info.displacementCc"
+      ]
+    },
+    {
+      "name": "기준",
+      "path": [
+        "info.standard"
+      ]
+    },
+    {
+      "name": "차종",
+      "path": [
+        "info.vehicleClass"
+      ]
+    },
+    {
+      "name": "인증일",
+      "path": [
+        "info.certifiedAt"
+      ],
+      "fmt": "date"
+    },
+    {
+      "name": "이력 건수",
+      "path": [
+        "history"
+      ],
+      "fmt": "count"
+    }
+  ]
+}

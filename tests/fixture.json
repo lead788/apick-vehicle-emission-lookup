@@ -1,0 +1,52 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "KMY-SY-13-24"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/vehicle_emission": {
+      "info": {
+        "certNo": "KMY-SY-13-24",
+        "certifiedAt": "2019-05-29",
+        "standard": "2016년 기준5",
+        "vehicleClass": "승용(소형)",
+        "vehicleName": "코란도 가솔린 1.5 AT 4WD",
+        "manufacturer": "쌍용자동차(주)",
+        "fuel": "휘발유",
+        "displacementCc": 1497
+      },
+      "history": [
+        {
+          "certifiedAt": "2019-08-29"
+        }
+      ],
+      "cost": 20
+    }
+  },
+  "expect": {
+    "제작사": "쌍용자동차(주)",
+    "이력 건수": 1
+  },
+  "expectedRows": [
+    {
+      "입력값": "KMY-SY-13-24",
+      "차명": "코란도 가솔린 1.5 AT 4WD",
+      "제작사": "쌍용자동차(주)",
+      "연료": "휘발유",
+      "배기량(cc)": 1497,
+      "기준": "2016년 기준5",
+      "차종": "승용(소형)",
+      "인증일": "2019-05-29",
+      "이력 건수": 1,
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/vehicle_emission"
+  ],
+  "expectedFirstParams": {
+    "cert_no": "KMY-SY-13-24"
+  }
+}
